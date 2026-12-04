@@ -11,12 +11,13 @@ textarea,input{width:100%;box-sizing:border-box;font-size:1rem;padding:8px}
 .hide{display:none}
 #qtext{font-size:2.6rem;margin:12px 0;white-space:pre-wrap}
 .opt{font-size:1.8rem;border:2px solid #ccc;border-radius:10px;padding:12px;margin:8px 0}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}
-#grid div{background:#eee;text-align:center;padding:6px 0;border-radius:4px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:4px;font-size:.95rem}
+#grid div{background:#eee;text-align:center;padding:5px 2px;overflow-wrap:anywhere;border-radius:4px}
 #grid div.on{background:#1c8c4a;color:#fff}
 #view{width:100%}
 #qimg{display:block;max-width:100%;max-height:45vh;margin:8px 0}
 .thumb{max-height:60px;vertical-align:middle}
+#qimg.hide{display:none}
 .opt.right{border-color:#1c8c4a;background:#d6f5df;font-weight:bold}
 .tw{overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:6px 12px;text-align:center}
 td.ok{background:#d6f5df;font-weight:bold}
@@ -181,7 +182,7 @@ function render(){const q=Q[cur],a=ans[cur]||{};$('scan').textContent=scanning?'
  $('opts').innerHTML=q.o.map((o,i)=>`<div class="opt ${open&&q.a==="ABCD"[i]?'right':''}">${"ABCD"[i]}. ${esc(o)}${open?` — ${n[i]}명${q.a==="ABCD"[i]?' ✔ 정답':''}`:''}</div>`).join('');
  const im=images[q.t];$('qimg').classList.toggle('hide',!im);if(im)$('qimg').src=im;else $('qimg').removeAttribute('src');
  $('count').textContent=`응답 ${Object.keys(a).length} / ${names().length}명`+(shown[cur]&&!open?' · 응답 마감':'')+(open?` · 미응답 ${names().length-Object.keys(a).length}명 · 응답 마감`:'');
- $('grid').innerHTML=names().map((_,i)=>`<div class="${a[i+1]?'on':''}">${i+1}</div>`).join('')}
+ $('grid').innerHTML=names().map((n,i)=>`<div class="${a[i+1]?'on':''}" title="${i+1}번">${esc(n)}</div>`).join('')}
 function jump(){scanning=false;visible=false;const n=+$('goto').value;if(!Number.isInteger(n)||n<1||n>Q.length)return alert(`1부터 ${Q.length} 사이의 번호를 입력하세요.`);$('goto').value='';cur=n-1;render();sync()}
 function move(d){scanning=false;visible=false;cur=Math.min(Q.length-1,Math.max(0,cur+d));render();sync()}
 function tally(k){const v=Object.values(ans[k]||{});return[..."ABCD"].map(c=>v.filter(x=>x===c).length)}
